@@ -42,7 +42,7 @@ def p0_exception_valid?(workflow, job, text)
   body_gate =
     text.include?("Full release remains NO-GO outside this P0 exception.") &&
     text.include?("jq -e '.number==205 and .state==\"open\"'")
-  source_pin = text.include?("P0_SHA: 879c5431a2b319eeb30f30a93090857a7fb54c08")
+  source_pin = workflow.dig("env", "P0_SHA").to_s == "879c5431a2b319eeb30f30a93090857a7fb54c08"
   lock && read_only_contents && owner_issue_gate && body_gate && source_pin
 end
 
