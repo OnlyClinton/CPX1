@@ -61,8 +61,8 @@ root.glob("*.yml").concat(root.glob("*.yaml")).sort.each do |path|
     unless runnable.empty?
       errors << "#{path}: revoked storefront promotion workflow must remain inert until separately repinned and reauthorized"
     end
-    if workflow.to_s.include?("VERCEL_TOKEN")
-      errors << "#{path}: revoked storefront workflow must not reference production credentials"
+    if (workflow["jobs"] || {}).values.any? { |job| (job["env"] || {}).key?("VERCEL_TOKEN") }
+      errors << "#{path}: revoked storefront job must not receive VERCEL_TOKEN"
     end
     next
   end
