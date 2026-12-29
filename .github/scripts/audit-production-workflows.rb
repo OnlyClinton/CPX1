@@ -70,14 +70,14 @@ root.glob("*.yml").concat(root.glob("*.yaml")).sort.each do |path|
   active_jobs(workflow).each do |job_name, job|
     text = job_text(job)
     reasons = []
-    reasons << "Vercel alias mutation" if text.match?(/\\bvercel\\s+alias\\s+set\\b/i)
-    reasons << "Vercel production deployment" if text.match?(/\\bvercel\\s+deploy\\b[^\\n]*--prod\\b/i)
+    reasons << "Vercel alias mutation" if text.match?(/\bvercel\s+alias\s+set\b/i)
+    reasons << "Vercel production deployment" if text.match?(/\bvercel\s+deploy\b[^\n]*--prod\b/i)
     reasons << "Cloudflare DNS/route mutation" if
-      text.match?(/api\\.cloudflare\\.com[^\\n]*(?:dns_records|workers\\/routes)/i) &&
-      text.match?(/(?:-X|--request)\\s*(?:PATCH|PUT|POST|DELETE)/i)
+      text.match?(/api\.cloudflare\.com[^\n]*(?:dns_records|workers\/routes)/i) &&
+      text.match?(/(?:-X|--request)\s*(?:PATCH|PUT|POST|DELETE)/i)
     reasons << "Cloudflare production Worker deployment" if
-      text.match?(/\\bwrangler\\s+(?:deploy|versions\\s+deploy)\\b/i) &&
-      text.match?(/wedontcarecars\\.com|FRONTDOOR_WORKER|wdcc-reference-root|wdcc-dealer-frontdoor/i)
+      text.match?(/\bwrangler\s+(?:deploy|versions\s+deploy)\b/i) &&
+      text.match?(/wedontcarecars\.com|FRONTDOOR_WORKER|wdcc-reference-root|wdcc-dealer-frontdoor/i)
 
     next if reasons.empty?
 
